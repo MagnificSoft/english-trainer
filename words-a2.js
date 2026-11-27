@@ -171,3 +171,90 @@ W("A2", "Appearance · Зовнішність",
 "attractive|привабливий;smile|посмішка;tattoo|татуювання;make-up|макіяж;hairstyle|зачіска;fashion|мода;" +
 "fashionable|модний;style|стиль;casual|повсякденний;smart|охайний, елегантний;striped|смугастий;spotted|у горошок;" +
 "checked|у клітинку;plain|однотонний;cotton|бавовна;wool|вовна;leather|шкіра (матеріал);silk|шовк");
+
+// --- Extra A2 topics (added later) ---
+
+W("A2", "Body & health extra · Тіло і здоров'я",
+"wrist|зап'ясток;ankle|щиколотка;elbow|лікоть;thumb|великий палець;hip|стегно;chest|груди;throat|горло;lungs|легені;" +
+"brain|мозок;bone|кістка;muscle|м'яз;forehead|лоб;eyelash|вія;jaw|щелепа;waist|талія;palm|долоня;" +
+"heel|п'ятка;spine|хребет;rash|висип;scar|шрам;dizzy|запаморочений;swollen|набряклий;itchy|що свербить;" +
+"bleed|кровоточити;faint|непритомніти;vomit|блювати;runny nose|нежить;earache|біль у вусі;backache|біль у спині;" +
+"chemist's|аптека;tablet|таблетка;cream|крем, мазь;drops|краплі;thermometer|термометр");
+
+W("A2", "Home extra · Дім детальніше",
+"hallway|коридор;attic|горище;basement|підвал;cellar|льох;doorbell|дверний дзвінок;fireplace|камін;radiator|батарея;" +
+"bookcase|книжкова шафа;drawer|шухляда;duvet|ковдра;sheet|простирадло;socket|розетка;switch|вимикач;tap|кран;" +
+"sofa bed|диван-ліжко;bunk bed|двоярусне ліжко;cushion|диванна подушка;rug|килимок;blind|жалюзі;shelf unit|стелаж;" +
+"lock|замок;doormat|килимок біля дверей;chimney|димар;terrace|тераса;lawn|газон;hedge|живопліт;shed|сарай;" +
+"pond|ставок;path|стежка;mailbox|поштова скринька;neighbour's house|сусідський будинок;flatmate|сусід по квартирі");
+
+W("A2", "School supplies · Шкільне приладдя",
+"highlighter|текстовиділювач;sharpener|стругачка;calculator|калькулятор;glue stick|клей-олівець;stapler|степлер;" +
+"compass|циркуль, компас;protractor|транспортир;eraser|гумка;crayon|воскова крейда;marker|маркер;felt-tip pen|фломастер;" +
+"locker|шафка;staffroom|учительська;principal|директор школи;register|журнал відвідування;report|табель, звіт;" +
+"term|чверть;school year|навчальний рік;graduation|випускний;club|гурток;science lab|лабораторія;" +
+"gymnasium|спортзал;field trip|шкільна екскурсія;detention|покарання (після уроків);hand in|здавати (роботу);" +
+"copy|списувати, копіювати;rule|правило;explain|пояснювати;learn by heart|вчити напам'ять;revise|повторювати");
+
+W("A2", "Weather extra · Погода детальніше",
+"thunder|грім;lightning|блискавка;fog|туман;foggy|туманний;frost|мороз (іній);rainbow|веселка;hail|град;breeze|легкий вітер;" +
+"heatwave|спека (хвиля);forecast|прогноз;degree|градус;shower (rain)|злива;freezing|морозний;boiling|дуже спекотний;" +
+"humid|вологий;stormy|штормовий;mild|м'який (про погоду);umbrella stand|підставка для парасольок;snowman|сніговик;snowball|сніжка");
+
+W("A2", "Nature extra · Природа детальніше",
+"valley|долина;cliff|скеля, урвище;cave|печера;waterfall|водоспад;stream|струмок;rock|скеля, камінь;stone|камінь;" +
+"sand|пісок;wave|хвиля;shore|берег;sunrise|схід сонця;sunset|захід сонця;soil|ґрунт;mud|бруд, багнюка;branch|гілка;" +
+"root|корінь;seed|насіння;bush|кущ;rose|троянда;tulip|тюльпан;sunflower|соняшник;oak|дуб;pine|сосна;birch|береза;" +
+"countryside|сільська місцевість;meadow|луг;jungle|джунглі;wood|ліс (невеликий), деревина;nest|гніздо;insect|комаха");
+
+W("A2", "Music & instruments · Музика й інструменти",
+"flute|флейта;trumpet|труба;saxophone|саксофон;cello|віолончель;harp|арфа;accordion|акордеон;choir|хор;orchestra|оркестр;" +
+"conductor|диригент;tune|мелодія;rhythm|ритм;note|нота;composer|композитор;singer-songwriter|автор-виконавець;" +
+"festival|фестиваль;headphones|навушники;playlist|плейлист;hit|хіт;record|записувати;rehearsal|репетиція");
+
+W("A2", "Kitchen · Кухня",
+"grater|тертка;peeler|овочечистка;cutting board|обробна дошка;whisk|вінчик;ladle|черпак;oven glove|прихватка;" +
+"teapot|заварник;mug|кухоль;jug|глечик;lid|кришка;sieve|сито;rolling pin|качалка;blender|блендер;toaster|тостер;" +
+"freezer|морозилка;dishcloth|ганчірка для посуду;washing-up liquid|засіб для миття посуду;foil|фольга;scales|ваги;timer|таймер");
+
+W("A2", "Verbs A2 extra · Ще дієслова A2",
+"accept|приймати;act|діяти, грати роль;admire|захоплюватися;answer back|грубити;attach|прикріпляти;bark|гавкати;" +
+"beat|перемагати, бити;bend down|нахилятися;bounce|відскакувати;breathe in|вдихати;brush|чистити щіткою;" +
+"chase|ганятися;cheer|вболівати;chew|жувати;clap|плескати;collect|збирати;connect|з'єднувати;copy|копіювати;" +
+"crash|розбиватися;create|створювати;cycle|їздити на велосипеді;dive|пірнати;download|завантажувати;drop|упускати;" +
+"earn|заробляти;enter|входити;fetch|приносити;float|плавати (на поверхні);fold|складати (папір);hang up|класти слухавку;" +
+"hike|ходити в похід;hunt|полювати;invent|винаходити;knit|в'язати;lock|замикати;marry|одружуватися;measure|вимірювати;" +
+"mend|лагодити;nod|кивати;pack|пакувати;paint|фарбувати;pray|молитися;press|натискати;queue|стояти в черзі;" +
+"race|змагатися в перегонах;rain|йти (про дощ);rent|орендувати;rush|поспішати;scream|верещати;sew|шити;shake hands|тиснути руку;" +
+"shop|робити покупки;skate|кататися на ковзанах;ski|кататися на лижах;snow|йти (про сніг);sneeze|чхати;stir|помішувати;" +
+"stretch|потягуватися;switch|перемикати;tap|постукувати;tidy up|прибирати;wave|махати;whistle|свистіти;wink|підморгувати;yawn|позіхати");
+
+W("A2", "Adjectives A2 extra · Ще прикметники A2",
+"ancient|стародавній;awake|що не спить;alive|живий;certain|певний;cosy|затишний;crispy|хрусткий;curious|допитливий;" +
+"deep|глибокий;digital|цифровий;electric|електричний;elegant|елегантний;enormous|величезний;fair-haired|світловолосий;" +
+"flat|плаский;fluffy|пухнастий;frozen|заморожений;furry|пухнастий (хутряний);gorgeous|чудовий;greedy|жадібний;" +
+"grumpy|буркотливий;guilty|винний;hilarious|дуже смішний;homemade|домашній;international|міжнародний;juicy|соковитий;" +
+"keen|що захоплюється;loose|вільний (про одяг);main|головний;mysterious|таємничий;narrow|вузький;national|національний;" +
+"naughty|неслухняний;neat|охайний;nervous|нервовий;old-fashioned|старомодний;plastic|пластиковий;proper|належний;" +
+"rough|шорсткий;rusty|іржавий;scary|страшний;several|кілька;shiny|блискучий;smooth|гладкий;spare|запасний;" +
+"sticky|липкий;tight|тісний;tough|міцний, складний;unknown|невідомий;whole|цілий;wooden|дерев'яний;woollen|вовняний");
+
+W("A2", "Jobs extra · Ще професії",
+"baker|пекар;butcher|м'ясник;carpenter|тесля;gardener|садівник;librarian|бібліотекар;pharmacist|фармацевт;" +
+"postman|листоноша;cashier|касир;dancer|танцівник;model|модель;painter|художник, маляр;surgeon|хірург;" +
+"astronaut|астронавт;sailor|моряк;guard|охоронець;tailor|кравець;flight attendant|бортпровідник;" +
+"web designer|вебдизайнер;game developer|розробник ігор;YouTuber|ютубер;blogger|блогер;athlete|спортсмен;" +
+"coach|тренер;translator|перекладач;psychologist|психолог");
+
+W("A2", "Sport extra · Ще спорт",
+"tournament|турнір;league|ліга;season|сезон;stadium|стадіон;goalkeeper|воротар;striker|нападник;defender|захисник;" +
+"captain|капітан;whistle|свисток;foul|порушення;penalty|пенальті;kick off|починати гру;half-time|перерва між таймами;" +
+"extra time|додатковий час;trophy|кубок;finish line|фініш;sprint|спринт;marathon|марафон;lap|коло;" +
+"warm-up|розминка;stretching|розтяжка;fitness|фітнес;cheerleader|чирлідер;spectator|глядач;skateboard|скейтборд");
+
+W("A2", "Shopping extra · Ще покупки",
+"shopping bag|пакет для покупок;price tag|цінник;checkout|каса;self-service|самообслуговування;special offer|спеціальна пропозиція;" +
+"buy one get one free|акція «1+1»;sold out|розпродано;in stock|в наявності;out of stock|немає в наявності;" +
+"second-hand|вживаний;window shopping|розглядати вітрини;customer service|служба підтримки;loyalty card|картка постійного клієнта;" +
+"exchange|обмін;guarantee|гарантія;complaint|скарга;faulty|несправний;online store|інтернет-магазин;cart|кошик (онлайн);" +
+"wishlist|список бажань");

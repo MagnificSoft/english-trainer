@@ -165,3 +165,141 @@ W("B1", "Linking & useful phrases · Зв'язки і корисні фрази"
 "hardly|ледве;mostly|здебільшого;obviously|очевидно;particularly|особливо;surprisingly|на диво;" +
 "totally|цілком;absolutely|абсолютно;on purpose|навмисно;by accident|випадково;at least|принаймні;" +
 "in general|загалом;in the end|зрештою;as soon as|щойно;as well|також;so far|поки що");
+
+// --- Extra B1 topics (added later) ---
+
+W("B1", "Make & do · Make і do",
+"make a mistake|зробити помилку;make a decision|ухвалити рішення;make friends|заводити друзів;make money|заробляти гроші;" +
+"make a noise|шуміти;make a plan|скласти план;make a phone call|зателефонувати;make an effort|докласти зусиль;" +
+"make progress|робити прогрес;make sure|переконатися;make fun of|насміхатися;make up your mind|вирішити;" +
+"make a difference|змінити ситуацію на краще;make an excuse|вигадати відмовку;make a wish|загадати бажання;" +
+"do homework|робити домашку;do the shopping|робити покупки;do the dishes|мити посуд;do your best|старатися щосили;" +
+"do sport|займатися спортом;do a favour|зробити послугу;do business|вести бізнес;do research|проводити дослідження;" +
+"do well|досягати успіху;do badly|мати погані результати;do exercise|робити вправи;do nothing|нічого не робити;" +
+"do harm|шкодити;do good|приносити користь;do your hair|робити зачіску");
+
+W("B1", "Digital life · Цифрове життя",
+"screenshot|знімок екрана;link|посилання;browser|браузер;settings|налаштування;cyberbullying|кібербулінг;" +
+"block|блокувати;mute|вимикати звук;scroll|гортати;swipe|свайпати;hashtag|хештег;emoji|емодзі;meme|мем;" +
+"streamer|стрімер;gamer|геймер;avatar|аватар;livestream|пряма трансляція;voice message|голосове повідомлення;" +
+"group chat|груповий чат;spam|спам;scam|шахрайство;fake account|фейковий акаунт;two-factor authentication|двофакторна автентифікація;" +
+"storage|пам'ять, сховище;cloud|хмара;device|пристрій;charge|заряджати;crash|зависати, падати (про програму);" +
+"install|встановлювати;delete|видаляти;edit|редагувати;filter|фільтр;screen name|нікнейм;online friend|онлайн-друг;" +
+"digital footprint|цифровий слід;tag|позначати (на фото);trending|популярний зараз;algorithm|алгоритм;video call|відеодзвінок");
+
+W("B1", "Money & finance · Гроші та фінанси",
+"budget|бюджет;debt|борг;loan|позика, кредит;tax|податок;bank account|банківський рахунок;savings|заощадження;" +
+"invest|інвестувати;investment|інвестиція;interest|відсотки;cash machine|банкомат;pay back|повертати (гроші);" +
+"withdraw|знімати (гроші);deposit|вносити, депозит;transfer|переказ;bill|рахунок (до сплати);fee|плата, внесок;" +
+"rent|орендна плата;afford|дозволити собі;wealthy|заможний;value for money|вигідно за ціною;pocket|кишеня;" +
+"income|дохід;profit|прибуток;expense|витрата;economy|економіка");
+
+W("B1", "Housing · Житло",
+"landlord|орендодавець;tenant|орендар;furnished|мебльований;unfurnished|без меблів;estate agent|рієлтор;" +
+"block of flats|багатоквартирний будинок;detached house|окремий будинок;semi-detached house|будинок на дві сім'ї;" +
+"studio flat|квартира-студія;property|нерухомість;mortgage|іпотека;move in|в'їжджати;move out|виїжджати;" +
+"renovate|ремонтувати;decorate|оздоблювати;spacious|просторий;cramped|тісний;outskirts|околиці;view|вид з вікна;" +
+"housewarming|новосілля");
+
+W("B1", "Transport & roads · Транспорт і дороги",
+"motorway|автомагістраль;petrol|бензин;petrol station|АЗС;speed limit|обмеження швидкості;seat belt|пасок безпеки;" +
+"driving licence|посвідчення водія;rush hour|година пік;commute|їздити на роботу;commuter|той, хто їздить на роботу;" +
+"fare|вартість проїзду;one-way street|вулиця з одностороннім рухом;pedestrian|пішохід;cyclist|велосипедист;" +
+"bike lane|велодоріжка;parking ticket|штраф за паркування;breakdown|поломка;flat tyre|спущене колесо;" +
+"overtake|обганяти;crash into|врізатися;vehicle|транспортний засіб;electric car|електромобіль;" +
+"carriage|вагон;express train|експрес;sleeper train|нічний потяг;ferry|пором");
+
+W("B1", "Idioms for teens · Ідіоми",
+"piece of cake|дуже легко;break the ice|розрядити атмосферу;hit the books|сісти за навчання;under the weather|почуватися зле;" +
+"once in a blue moon|дуже рідко;cost an arm and a leg|коштувати шалені гроші;over the moon|на сьомому небі;" +
+"in a nutshell|коротко кажучи;on cloud nine|на сьомому небі від щастя;spill the beans|вибовкати секрет;" +
+"call it a day|на сьогодні досить;better late than never|краще пізно, ніж ніколи;break a leg|ні пуху ні пера;" +
+"get cold feet|злякатися в останню мить;hang in there|тримайся;it's raining cats and dogs|ллє як з відра;" +
+"keep an eye on|наглядати за;let the cat out of the bag|видати таємницю;no pain, no gain|без праці нема й калачів;" +
+"the last straw|остання крапля;time flies|час летить;bite off more than you can chew|братися за непосильне;" +
+"see eye to eye|сходитися в думках;get the hang of|набити руку;on the same page|на одній хвилі");
+
+W("B1", "Phrasal verbs extra · Ще фразові дієслова",
+"bring up|виховувати, піднімати тему;catch up|наздоганяти;check in|реєструватися;come across|натрапити;count on|розраховувати на;" +
+"cut down on|скорочувати;fall out|посваритися;fill up|наповнювати;get along|ладнати;get away|втекти;get through|пройти, впоратися;" +
+"give back|повертати;go off|спрацювати (про будильник), зіпсуватися;go over|переглядати;hand out|роздавати;" +
+"keep up with|встигати за;let down|підвести;look into|розслідувати;look through|переглядати;pass out|знепритомніти;" +
+"point out|вказувати;put up with|терпіти;run into|випадково зустріти;set off|вирушати;stand out|вирізнятися;" +
+"take after|бути схожим (на родича);take up|почати займатися;turn into|перетворюватися;turn out|виявлятися;" +
+"warm up|розминатися;write down|записувати;zoom in|наближати");
+
+W("B1", "Abstract nouns · Абстрактні іменники",
+"advantage|перевага;disadvantage|недолік;aim|мета;amount|кількість;approach|підхід;aspect|аспект;balance|баланс;" +
+"belief|переконання;challenge|виклик;chance|шанс;condition|умова, стан;consequence|наслідок;difference|різниця;" +
+"difficulty|труднощі;effect|ефект;effort|зусилля;explanation|пояснення;feature|особливість;future|майбутнє;" +
+"growth|зростання;importance|важливість;intention|намір;lack|брак, нестача;level|рівень;majority|більшість;" +
+"minority|меншість;need|потреба;opportunity|можливість;past|минуле;pattern|візерунок, шаблон;possibility|можливість;" +
+"pressure|тиск;purpose|мета, призначення;quality|якість;quantity|кількість;range|діапазон;rate|темп, рівень;" +
+"role|роль;safety|безпека;sense|відчуття, сенс;strength|сила;structure|структура;truth|правда;value|цінність;" +
+"variety|різноманітність;weakness|слабкість;wealth|багатство");
+
+W("B1", "Verbs B1 extra · Ще дієслова B1",
+"contain|містити;deny|заперечувати;divide|ділити;exist|існувати;expand|розширювати;gain|набирати, здобувати;" +
+"identify|визначати;involve|залучати;maintain|підтримувати;obey|слухатися;obtain|отримувати;occur|траплятися;" +
+"require|вимагати;reveal|розкривати;satisfy|задовольняти;select|обирати;separate|розділяти;supply|постачати;" +
+"threaten|погрожувати;tolerate|терпіти;limit|обмежувати;handle|впоратися;force|змушувати;provide|надавати;" +
+"produce|виробляти;adapt|пристосовуватися;admit|визнавати;approve|схвалювати;assume|припускати;attract|приваблювати;" +
+"bother|турбувати;combine|поєднувати;confirm|підтверджувати;convince|переконувати;delay|затримувати;" +
+"design|проєктувати;estimate|оцінювати;examine|оглядати;exchange|обмінюватися;hesitate|вагатися;" +
+"interrupt|перебивати;investigate|розслідувати;organise|організовувати;overcome|долати|overcame, overcome;" +
+"participate|брати участь;perform|виступати;postpone|відкладати;rely on|покладатися на;stress|наголошувати;" +
+"forbid|забороняти|forbade, forbidden;swear|клястися|swore, sworn;undertake|братися|undertook, undertaken");
+
+W("B1", "Adjectives B1 extra · Ще прикметники B1",
+"accurate|точний;additional|додатковий;appropriate|доречний;broad|широкий;constant|постійний;crucial|вирішальний;" +
+"current|поточний;efficient|ефективний;essential|суттєвий;evil|злий;exact|точний;extreme|екстремальний;" +
+"financial|фінансовий;flexible|гнучкий;former|колишній;frequent|частий;general|загальний;genuine|справжній;" +
+"global|глобальний;illegal|незаконний;immediate|негайний;individual|індивідуальний;legal|законний;limited|обмежений;" +
+"logical|логічний;major|головний;minor|незначний;official|офіційний;particular|конкретний;permanent|постійний;" +
+"previous|попередній;relevant|доречний;secure|захищений;severe|суворий;significant|значущий;temporary|тимчасовий;" +
+"various|різноманітний;visible|видимий;awkward|незграбний, незручний;bizarre|дивний;cautious|обережний;" +
+"competitive|конкурентний;consistent|послідовний;decent|пристойний;eager|що прагне;fragile|крихкий;" +
+"impressive|вражаючий;inevitable|неминучий;outstanding|видатний;precise|точний;remarkable|видатний;" +
+"rude|грубий;sustainable|сталий, екологічний;tense|напружений;thrilling|захопливий;tricky|каверзний");
+
+W("B1", "Society & law extra · Суспільство і закон",
+"rob|грабувати;robbery|пограбування;arrest|заарештувати;court|суд;judge|суддя;prison|в'язниця;punishment|покарання;" +
+"witness|свідок;victim|потерпілий;guilty|винний;innocent|невинний;evidence|докази;neighbourhood watch|сусідська варта;" +
+"human rights|права людини;democracy|демократія;parliament|парламент;mayor|мер;tax payer|платник податків;" +
+"immigrant|іммігрант;refugee|біженець;tolerance|толерантність;discrimination|дискримінація;campaign|кампанія;" +
+"petition|петиція;independence|незалежність;nation|нація;flag day|день прапора");
+
+W("B1", "Science & nature extra · Наука і природа",
+"hardware|апаратне забезпечення;theory|теорія;prove|доводити;measure|вимірювати;calculate|обчислювати;microscope|мікроскоп;" +
+"chemical|хімічна речовина;satellite|супутник;engine|двигун;system|система;signal|сигнал;method|метод;" +
+"greenhouse effect|парниковий ефект;coal|вугілля;gas|газ;fuel|паливо;habitat|середовище існування;drought|посуха;" +
+"hurricane|ураган;carbon footprint|вуглецевий слід;resource|ресурс;atom|атом;cell|клітина;gravity|гравітація;" +
+"oxygen|кисень;solar system|Сонячна система;galaxy|галактика;evolution|еволюція;fossil|скам'янілість;climate crisis|кліматична криза");
+
+W("B1", "Linking extra · Ще слова-зв'язки",
+"furthermore|більше того;nevertheless|проте;whereas|тоді як;approximately|приблизно;gradually|поступово;slightly|трохи;" +
+"in contrast|на противагу;meanwhile|тим часом;afterwards|згодом;otherwise|інакше;consequently|отже;" +
+"for instance|наприклад;in other words|іншими словами;as long as|за умови що;even though|хоча;" +
+"on the whole|загалом;to be honest|чесно кажучи;in addition to|на додаток до;regardless of|незалежно від;thanks to|завдяки");
+
+W("B1", "Food & eating out · Їжа і ресторани",
+"flavour|смак;starter|закуска;main course|основна страва;side dish|гарнір;vegan|веган, веганський;gluten-free|без глютену;" +
+"homemade|домашній;well-done|добре просмажений;rare|з кров'ю;medium|середньої просмаженості;sauce|соус;herbs|зелень, трави;" +
+"spices|спеції;crunchy|хрусткий;creamy|вершковий;greasy|жирний;bland|прісний;mouth-watering|апетитний;" +
+"book a table|забронювати столик;service charge|плата за обслуговування;leftovers|залишки їжі;" +
+"street food|вулична їжа;food delivery|доставка їжі;nutritious|поживний;snack bar|закусочна");
+
+W("B1", "Feelings & reactions · Почуття і реакції",
+"I can't stand it|я цього терпіти не можу;I don't mind|я не проти;fed up with|набридло;keen on|захоплюватися;" +
+"fond of|любити (когось/щось);scared to death|дуже наляканий;in a good mood|у гарному настрої;in a bad mood|у поганому настрої;" +
+"lose your temper|втратити самовладання;cheer someone up|підбадьорити когось;burst into tears|розплакатися;" +
+"burst out laughing|розреготатися;blush|червоніти;sigh|зітхати;panic|панікувати;relief|полегшення;" +
+"sympathy|співчуття;empathy|емпатія;self-confidence|впевненість у собі;loneliness|самотність;" +
+"envy|заздрість;excitement|хвилювання (радісне);frustration|розчарування, роздратування;gratitude|вдячність;happiness|щастя");
+
+W("B1", "Free time & culture · Дозвілля і культура",
+"exhibition|виставка;gallery|галерея;sculpture|скульптура;performance|виступ;audience|публіка;applause|оплески;" +
+"rehearse|репетирувати;script|сценарій;subtitles|субтитри;sequel|продовження (фільму);bestseller|бестселер;" +
+"fan fiction|фанфік;cosplay|косплей;escape room|квест-кімната;theme park|парк розваг;roller coaster|американські гірки;" +
+"aquarium|акваріум;bowling|боулінг;karaoke|караоке;sleepover|ночівля в друзів;picnic|пікнік;campfire|вогнище;" +
+"hobby group|гурток за інтересами;craft|ремесло;DIY|зроби сам");

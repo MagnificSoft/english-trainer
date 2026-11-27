@@ -167,3 +167,61 @@ W("A1", "Useful words · Корисні слова",
 "all|всі, все;every|кожен;many|багато;much|багато;some|деякі, трохи;any|будь-який;more|більше;less|менше;thing|річ;" +
 "something|щось;everything|все;nothing|нічого;someone|хтось;everyone|всі;nobody|ніхто;together|разом;maybe|можливо;" +
 "really|дійсно;well|добре;still|досі;already|вже;just|щойно, просто;almost|майже");
+
+// --- Extra A1 topics (added later) ---
+
+W("A1", "Daily routine · Розпорядок дня",
+"have breakfast|снідати;have lunch|обідати;have dinner|вечеряти;brush your teeth|чистити зуби;wash your face|вмиватися;" +
+"take a shower|приймати душ;have a bath|приймати ванну;get dressed|одягатися;comb your hair|розчісуватися;go to school|йти до школи;" +
+"go home|йти додому;do homework|робити домашнє завдання;go to bed|лягати спати;fall asleep|засинати;set the alarm|ставити будильник;" +
+"catch the bus|встигнути на автобус;walk the dog|вигулювати собаку;make the bed|застеляти ліжко;watch TV|дивитися телевізор;" +
+"play games|грати в ігри;go shopping|ходити по магазинах;go for a walk|йти на прогулянку;meet friends|зустрічатися з друзями;" +
+"tidy your room|прибирати в кімнаті;lay the table|накривати на стіл;take out the rubbish|виносити сміття;" +
+"alarm clock|будильник;routine|розпорядок;every day|щодня;in the morning|вранці;in the evening|увечері;at night|вночі");
+
+W("A1", "Everyday objects · Речі навколо",
+"thing|річ;scissors|ножиці;glue|клей;tape|скотч;paper|папір;envelope|конверт;stamp|марка;card|листівка, картка;" +
+"toothbrush|зубна щітка;toothpaste|зубна паста;soap|мило;shampoo|шампунь;comb|гребінець;brush|щітка;hairdryer|фен;" +
+"tissue|паперова серветка;napkin|серветка;bucket|відро;candle|свічка;light bulb|лампочка;torch|ліхтарик;" +
+"remote control|пульт;plug|вилка (електр.);bottle opener|відкривачка;tray|тацю, піднос;vase|ваза;basket|кошик;" +
+"rope|мотузка;string|нитка, шнурок;hook|гачок;nail|цвях;hammer|молоток;ladder|драбина;newspaper|газета;" +
+"magazine|журнал;present|подарунок;gift|подарунок;balloon|повітряна кулька;flag|прапор;keyring|брелок;" +
+"wallet|гаманець;purse|гаманець;sticker|наліпка;poster|постер;photo frame|фоторамка");
+
+W("A1", "Fruit & vegetables · Фрукти й овочі",
+"melon|диня;apricot|абрикос;raspberry|малина;blueberry|чорниця;kiwi|ківі;mango|манго;avocado|авокадо;coconut|кокос;" +
+"lime|лайм;grapefruit|грейпфрут;pumpkin|гарбуз;beetroot|буряк;radish|редиска;broccoli|броколі;cauliflower|цвітна капуста;" +
+"spinach|шпинат;courgette|кабачок;aubergine|баклажан;olive|оливка;pepper (vegetable)|болгарський перець;" +
+"berry|ягода;fig|інжир;date (fruit)|фінік;nectarine|нектарин;tangerine|мандарин;dill|кріп;parsley|петрушка");
+
+W("A1", "More animals · Ще тварини",
+"squirrel|білка;hedgehog|їжак;owl|сова;eagle|орел;deer|олень;camel|верблюд;kangaroo|кенгуру;penguin|пінгвін;" +
+"crocodile|крокодил;turtle|черепаха (морська);ant|мураха;mosquito|комар;ladybird|сонечко;worm|черв'як;snail|равлик;" +
+"octopus|восьминіг;crab|краб;swan|лебідь;pigeon|голуб;chicken|курча, курка;donkey|віслюк;goose|гуска;" +
+"panda|панда;koala|коала;polar bear|білий ведмідь;seal|тюлень;bat|кажан;beetle|жук;wing|крило;fur|хутро;paw|лапа");
+
+W("A1", "More clothes · Ще одяг",
+"vest|майка;cardigan|кардиган;blouse|блузка;raincoat|дощовик;slippers|капці;tracksuit|спортивний костюм;" +
+"underwear|білизна;leggings|легінси;sweatshirt|світшот;mittens|рукавиці;tights|колготки;bag|сумка;" +
+"handbag|жіноча сумочка;button|ґудзик;zip|блискавка (застібка);sleeve|рукав;collar|комір;shoelace|шнурок;" +
+"bracelet|браслет;necklace|намисто");
+
+W("A1", "Feelings & states · Стани",
+"fine|добре (почуватися);great|чудово;okay|нормально;bored|нудно;scared|страшно;cold|холодно;hot|жарко;sleepy|сонний;" +
+"excited|у захваті;surprised|здивований;sorry|шкода;worried|стурбований;calm|спокійний;proud|гордий;shy|сором'язливий");
+
+W("A1", "Countries & nationalities · Країни",
+"Ukraine|Україна;Ukrainian|український, українець;Poland|Польща;Polish|польський;Germany|Німеччина;German|німецький;" +
+"France|Франція;French|французький;Italy|Італія;Italian|італійський;Spain|Іспанія;Spanish|іспанський;" +
+"the UK|Велика Британія;British|британський;England|Англія;the USA|США;American|американський;Canada|Канада;" +
+"Canadian|канадський;China|Китай;Chinese|китайський;Japan|Японія;Japanese|японський;Turkey|Туреччина;" +
+"Turkish|турецький;Greece|Греція;Greek|грецький;Ireland|Ірландія;Irish|ірландський;Australia|Австралія;" +
+"Australian|австралійський;Brazil|Бразилія;Mexico|Мексика;India|Індія;Europe|Європа;Asia|Азія;Africa|Африка;" +
+"nationality|громадянство, національність;flag|прапор;capital city|столиця");
+
+W("A1", "Holidays & celebrations · Свята",
+"Christmas|Різдво;New Year|Новий рік;Easter|Великдень;Halloween|Гелловін;Valentine's Day|День святого Валентина;" +
+"Independence Day|День Незалежності;celebrate|святкувати;celebration|святкування;present|подарунок;wrap|загортати;" +
+"candles|свічки;fireworks|феєрверк;decorations|прикраси;Christmas tree|ялинка;Santa Claus|Санта-Клаус;" +
+"invitation|запрошення;card|листівка;wish|бажання;Happy birthday!|З днем народження!;Merry Christmas!|Веселого Різдва!;" +
+"congratulations|вітаю;costume|костюм;mask|маска;holiday|свято, канікули;festival|фестиваль");
