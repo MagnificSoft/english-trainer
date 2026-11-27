@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>English A1–B1 · Тренажер</title>
+    <meta name="description" content="Граматика та 2000 англійських слів рівнів A1–B1 з вправами українською.">
+
+    <!-- PWA / iOS home-screen app -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563EB">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="English">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --primary-soft: #DBEAFE;
+            --accent: #F59E0B;
+            --success: #10B981;
+            --success-soft: #D1FAE5;
+            --danger: #EF4444;
+            --danger-soft: #FEE2E2;
+            --bg: #F1F5F9;
+            --card: #FFFFFF;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --a1: #10B981;
+            --a2: #F59E0B;
+            --b1: #8B5CF6;
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
+                     calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+        }
+        button, input {
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        button { cursor: pointer; }
+        .app { max-width: 680px; margin: 0 auto; }
+
+        /* ---------- top bar ---------- */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+        .brand span { color: var(--primary); }
+        .streak {
+            background: #FEF3C7;
+            color: #B45309;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #E2E8F0;
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+        .tab {
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            padding: 11px 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .tab.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        /* ---------- chips ---------- */
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .chip {
+            border: 2px solid var(--border);
+            background: var(--card);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .chip.active { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+        .lvl {
+            display: inline-block;
+            border-radius: 8px;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #fff;
+            vertical-align: middle;
+        }
+        .lvl-A1 { background: var(--a1); }
+        .lvl-A2 { background: var(--a2); }
+        .lvl-B1 { background: var(--b1); }
+
+        /* ---------- progress ---------- */
+        .progress-line { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+        .bar { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+        .bar > div { height: 100%; background: linear-gradient(90deg, var(--primary), #60A5FA); border-radius: 999px; transition: width 0.3s ease; }
+
+        /* ---------- grammar list ---------- */
+        .level-head { display: flex; align-items: center; gap: 8px; margin: 18px 4px 8px; font-weight: 800; }
+        .level-head small { color: var(--muted); font-weight: 600; }
+        .topic {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            background: var(--card);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            color: var(--text);
+        }
+        .topic:active { border-color: var(--primary-soft); }
+        .topic-num {
+            flex: 0 0 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        .topic.done .topic-num { background: var(--success-soft); color: #047857; }
+        .topic-text { flex: 1; min-width: 0; }
+        .topic-title { font-weight: 700; font-size: 0.98rem; line-height: 1.25; }
+        .topic-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+        .topic-score { font-weight: 800; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+        .topic.done .topic-score { color: #047857; }
+
+        /* ---------- lesson ---------- */
+        .back {
+            border: none;
+            background: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 4px 0 12px;
+        }
+        .lesson-title { font-size: 1.35rem; font-weight: 800; margin: 6px 0 2px; line-height: 1.25; }
+        .lesson-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+        .explain p { line-height: 1.55; margin: 0 0 12px; }
+        .rule {
+            background: var(--primary-soft);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin: 0 0 12px;
+            line-height: 1.5;
+        }
+        .rule div + div { margin-top: 4px; }
+        .example {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+        .example:last-of-type { margin-bottom: 12px; }
+        .example .en { font-weight: 700; }
+        .example .uk { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+        .tip {
+            background: #FEF3C7;
+            border-radius: 10px;
+            padding: 10px 12px;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        .say {
+            border: none;
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* ---------- buttons ---------- */
+        .btn {
+            display: block;
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 15px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn:disabled { background: #94A3B8; cursor: not-allowed; }
+        .btn.secondary { background: var(--bg); color: var(--text); }
+        .btn.success { background: var(--success); }
+        .btn-row { display: grid; gap: 10px; }
+
+        /* ---------- exercises ---------- */
+        .ex-type { font-size: 0.8rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 8px; }
+        .ex-question { font-size: 1.2rem; font-weight: 700; line-height: 1.45; margin-bottom: 16px; overflow-wrap: anywhere; }
+        .gap { display: inline-block; min-width: 2.4em; border-bottom: 3px solid var(--primary); color: var(--primary); text-align: center; }
+        .options { display: grid; gap: 10px; }
+        .opt {
+            border: 2px solid var(--border);
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+        .opt.correct { background: var(--success-soft); border-color: var(--success); color: #065F46; }
+        .opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: #991B1B; }
+        .opt:disabled { cursor: default; }
+        @media (hover: hover) {
+            .opt:hover:not(:disabled) { border-color: var(--primary); }
+            .topic:hover { border-color: var(--primary-soft); }
+        }
+        .answer-input {
+            width: 100%;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        .answer-input:focus { border-color: var(--primary); }
+        .answer-input.correct { border-color: var(--success); background: var(--success-soft); }
+        .answer-input.wrong { border-color: var(--danger); background: var(--danger-soft); }
+        .build-area {
+            min-height: 58px;
+            border: 2px dashed #CBD5E1;
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-content: flex-start;
+            margin-bottom: 12px;
+        }
+        .build-area.correct { border-color: var(--success); background: var(--success-soft); border-style: solid; }
+        .build-area.wrong { border-color: var(--danger); background: var(--danger-soft); border-style: solid; }
+        .tiles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 44px; }
+        .tile {
+            border: 2px solid var(--border);
+            border-bottom-width: 4px;
+            background: var(--card);
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .tile.used { visibility: hidden; }
+        .sentence-words { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .word-btn {
+            border: 2px solid var(--border);
+            background: var(--card);
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .word-btn.correct { background: var(--success-soft); border-color: var(--success); }
+        .word-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
+        .prompt-uk { background: var(--bg); border-radius: 12px; padding: 12px 14px; font-weight: 700; margin-bottom: 12px; font-size: 1.08rem; }
+
+        .feedback { border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.45; }
+        .feedback.good { background: var(--success-soft); color: #065F46; }
+        .feedback.bad { background: var(--danger-soft); color: #7F1D1D; }
+        .feedback b { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+        .feedback .fix { font-weight: 700; color: var(--text); }
+
+        .result { text-align: center; padding: 10px 0; }
+        .result-emoji { font-size: 3.4rem; }
+        .result-score { font-size: 2.2rem; font-weight: 900; margin: 6px 0; }
+        .result-text { color: var(--muted); margin-bottom: 18px; }
+
+        /* ---------- words ---------- */
+        .words-tools { display: flex; gap: 8px; margin-bottom: 12px; }
+        .tool-btn {
+            flex: 1;
+            border: none;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 12px;
+            padding: 11px 10px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+        .word-card { text-align: center; }
+        .word-topic { display: inline-block; background: var(--bg); color: var(--muted); border-radius: 999px; padding: 4px 12px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+        .word-main {
+            font-size: clamp(1.7rem, 8vw, 2.5rem);
+            font-weight: 900;
+            margin: 8px 0 4px;
+            line-height: 1.15;
+            overflow-wrap: anywhere;
+        }
+        .word-forms { color: var(--muted); font-size: 0.95rem; min-height: 1.3em; margin-bottom: 8px; }
+        .word-forms b { color: var(--text); }
+        .speak-big {
+            border: none;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .empty { text-align: center; padding: 20px 0; }
+        .empty h2 { margin: 6px 0; }
+
+        /* ---------- drawer ---------- */
+        .drawer {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 30;
+            width: min(360px, 88vw);
+            background: var(--card);
+            border-radius: 0 18px 18px 0;
+            padding: calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            transform: translateX(-105%);
+            transition: transform 0.25s ease;
+        }
+        body.drawer-open .drawer { transform: translateX(0); }
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 25;
+            background: rgba(15, 23, 42, 0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        body.drawer-open .backdrop { opacity: 1; pointer-events: auto; }
+        body.drawer-open { overflow: hidden; }
+        .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+        .drawer-head h2 { margin: 0; font-size: 1.15rem; }
+        .icon-btn { border: none; background: var(--bg); border-radius: 10px; width: 38px; height: 38px; font-size: 1.1rem; }
+        .dtopic {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+            border: 2px solid transparent;
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+        .dtopic.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+        .dtopic small { color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+        .footer-links { text-align: center; margin-top: 18px; }
+        .link-btn { border: none; background: none; color: #94A3B8; text-decoration: underline; font-size: 0.85rem; padding: 6px; }
+
+        @media (min-width: 801px) {
+            body { padding-top: 28px; }
+            .options.two { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="topbar">
+        <div class="brand">🇬🇧 English <span>A1–B1</span></div>
+        <div class="streak" id="streak" title="Правильних відповідей поспіль">🔥 0</div>
+    </div>
+
+    <div class="tabs" role="tablist">
+        <button class="tab" id="tab-grammar" type="button" role="tab">📘 Граматика</button>
+        <button class="tab" id="tab-words" type="button" role="tab">🔤 Слова</button>
+    </div>
+
+    <main id="view"></main>
+
+    <div class="footer-links">
+        <button class="link-btn" id="reset-btn" type="button">Скинути весь прогрес</button>
+    </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Content -->
+<script src="grammar-a1.js"></script>
+<script src="grammar-a2.js"></script>
+<script src="grammar-b1.js"></script>
+<script src="words-a1.js"></script>
+<script src="words-a2.js"></script>
+<script src="words-b1.js"></script>
+
+<script>
+(function () {
+    "use strict";
+
+    /* ======================= helpers ======================= */
+
+    const $ = id => document.getElementById(id);
+    const view = $("view");
+
+    const store = {
+        get(key, fallback) {
+            try {
+                const value = JSON.parse(localStorage.getItem("eng_" + key));
+                return value === null ? fallback : value;
+            } catch (e) { return fallback; }
+        },
+        set(key, value) {
+            try { localStorage.setItem("eng_" + key, JSON.stringify(value)); } catch (e) { /* storage full or blocked */ }
+        }
+    };
+
+    function shuffle(array) {
+        const copy = array.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function esc(value) {
+        return String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    // Escape, then allow **bold**
+    const rich = text => esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+    // Normalise typed answers: case, spaces, curly apostrophes, end punctuation
+    const norm = text => String(text || "")
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/\s+/g, " ")
+        .replace(/[.!?]+$/, "")
+        .trim();
+
+    const PRAISE = ["Супер! 🔥", "Правильно! 💪", "Так тримати! ⭐", "Чудово! 🎉", "Клас! 😎", "Бездоганно! ✨"];
+    const OOPS = ["Майже! 🤏", "Не зовсім 🙈", "Ой, помилка 😅", "Спробуй запам'ятати 👇"];
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+
+    /* ======================= speech ======================= */
+
+    let voice = null;
+    function loadVoice() {
+        if (!("speechSynthesis" in window)) return;
+        const voices = speechSynthesis.getVoices();
+        voice = voices.find(v => v.lang === "en-GB") || voices.find(v => /^en/i.test(v.lang)) || null;
+    }
+    if ("speechSynthesis" in window) {
+        loadVoice();
+        speechSynthesis.onvoiceschanged = loadVoice;
+    }
+    function speak(text) {
+        if (!("speechSynthesis" in window) || !text) return;
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = voice ? voice.lang : "en-GB";
+        if (voice) utterance.voice = voice;
+        utterance.rate = 0.9;
+        speechSynthesis.speak(utterance);
+    }
+    // Delegate all 🔊 buttons
+    document.addEventListener("click", event => {
+        const button = event.target.closest("[data-say]");
+        if (button) speak(button.dataset.say);
+    });
+
+    /* ======================= streak ======================= */
+
+    let streak = 0;
+    function bumpStreak(ok) {
+        streak = ok ? streak + 1 : 0;
+        $("streak").textContent = "🔥 " + streak;
+    }
+
+    /* ======================= data ======================= */
+
+    const LEVELS = ["A1", "A2", "B1"];
+    const LEVEL_NAMES = { A1: "Початковий", A2: "Базовий", B1: "Середній" };
+    const TASK_NAMES = { c: "Обери правильний варіант", i: "Напиши відповідь", o: "Склади речення", e: "Знайди помилку" };
+
+    const grammar = (window.GRAMMAR || []).slice();
+    grammar.sort((a, b) => LEVELS.indexOf(a.lvl) - LEVELS.indexOf(b.lvl));
+
+    // Dedupe words: first entry per English word wins; irregular verbs (with forms) are kept as their own cards.
+    const words = [];
+    (function buildWords() {
+        const seen = new Set();
+        for (const w of (window.WORDS || [])) {
+            const key = w.en.toLowerCase() + (w.forms ? "|v" : "");
+            if (seen.has(key)) continue;
+            seen.add(key);
+            w.id = w.lvl + ":" + w.en + ":" + w.uk;
+            words.push(w);
+        }
+    })();
+
+    let grammarScores = store.get("grammarScores", {});
+    let learned = new Set(store.get("learnedWords", []));
+
+    /* ======================= tabs ======================= */
+
+    let tab = store.get("tab", "grammar");
+    function setTab(next) {
+        tab = next;
+        store.set("tab", tab);
+        $("tab-grammar").classList.toggle("active", tab === "grammar");
+        $("tab-words").classList.toggle("active", tab === "words");
+        closeDrawer();
+        if (tab === "grammar") renderGrammarList(); else renderWords();
+        window.scrollTo(0, 0);
+    }
+    $("tab-grammar").onclick = () => setTab("grammar");
+    $("tab-words").onclick = () => setTab("words");
+
+    /* ======================= drawer ======================= */
+
+    function openDrawer(html) {
+        $("drawer").innerHTML = html;
+        document.body.classList.add("drawer-open");
+        $("drawer").setAttribute("aria-hidden", "false");
+    }
+    function closeDrawer() {
+        document.body.classList.remove("drawer-open");
+        $("drawer").setAttribute("aria-hidden", "true");
+    }
+    $("backdrop").onclick = closeDrawer;
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+    /* ======================= GRAMMAR: list ======================= */
+
+    let grammarLevel = store.get("grammarLevel", "all");
+
+    function renderGrammarList() {
+        const done = grammar.filter(g => (grammarScores[g.id] || 0) >= 80).length;
+        const list = grammarLevel === "all" ? grammar : grammar.filter(g => g.lvl === grammarLevel);
+
+        let html = `
+            <div class="card">
+                <div class="progress-line"><span>Пройдено тем</span><span>${done} / ${grammar.length}</span></div>
+                <div class="bar"><div style="width:${Math.round(done / grammar.length * 100)}%"></div></div>
+            </div>
+            <div class="chips">
+                ${["all", ...LEVELS].map(l => `<button type="button" class="chip ${grammarLevel === l ? "active" : ""}" data-level="${l}">${l === "all" ? "Усі рівні" : l}</button>`).join("")}
+            </div>`;
+
+        let number = 0;
+        for (const level of LEVELS) {
+            const topics = list.filter(g => g.lvl === level);
+            if (!topics.length) continue;
+            const levelDone = topics.filter(g => (grammarScores[g.id] || 0) >= 80).length;
+            html += `<div class="level-head"><span class="lvl lvl-${level}">${level}</span> ${LEVEL_NAMES[level]} <small>· ${levelDone}/${topics.length}</small></div>`;
+            for (const g of topics) {
+                number = grammar.indexOf(g) + 1;
+                const score = grammarScores[g.id];
+                const isDone = (score || 0) >= 80;
+                html += `
+                    <button type="button" class="topic ${isDone ? "done" : ""}" data-topic="${esc(g.id)}">
+                        <span class="topic-num">${isDone ? "✓" : number}</span>
+                        <span class="topic-text">
+                            <span class="topic-title">${esc(g.uk)}</span>
+                            <span class="topic-sub" style="display:block">${esc(g.t)}</span>
+                        </span>
+                        <span class="topic-score">${score === undefined ? "нова" : score + "%"}</span>
+                    </button>`;
+            }
+        }
+        view.innerHTML = html;
+
+        view.querySelectorAll("[data-level]").forEach(b => b.onclick = () => {
+            grammarLevel = b.dataset.level;
+            store.set("grammarLevel", grammarLevel);
+            renderGrammarList();
+        });
+        view.querySelectorAll("[data-topic]").forEach(b => b.onclick = () => openLesson(b.dataset.topic));
+    }
+
+    /* ======================= GRAMMAR: lesson ======================= */
+
+    function renderExplanation(lines) {
+        let html = "";
+        for (const line of lines) {
+            const type = line.slice(0, 2);
+            const body = line.slice(2);
+            if (type === "p:") html += `<p>${rich(body)}</p>`;
+            else if (type === "r:") html += `<div class="rule">${body.split(" · ").map(part => `<div>${rich(part)}</div>`).join("")}</div>`;
+            else if (type === "t:") html += `<div class="tip">💡 ${rich(body)}</div>`;
+            else if (type === "e:") {
+                const [en, uk] = body.split("|");
+                html += `
+                    <div class="example">
+                        <button type="button" class="say" data-say="${esc(en.replace(/\s·\s/g, ", "))}" aria-label="Прослухати">🔊</button>
+                        <div><div class="en">${rich(en)}</div>${uk ? `<div class="uk">${rich(uk)}</div>` : ""}</div>
+                    </div>`;
+            }
+        }
+        return html;
+    }
+
+    function openLesson(id) {
+        const g = grammar.find(x => x.id === id);
+        if (!g) return renderGrammarList();
+        const score = grammarScores[g.id];
+        view.innerHTML = `
+            <button type="button" class="back" id="back">← Усі теми</button>
+            <div class="card">
+                <span class="lvl lvl-${g.lvl}">${g.lvl}</span>
+                <div class="lesson-title">${esc(g.uk)}</div>
+                <div class="lesson-sub">${esc(g.t)} · ${esc(g.sec)}</div>
+                <div class="explain">${renderExplanation(g.ex)}</div>
+            </div>
+            <div class="btn-row">
+                <button type="button" class="btn" id="start">Почати вправи (${g.tasks.length}) ✏️</button>
+            </div>
+            ${score !== undefined ? `<p style="text-align:center;color:var(--muted)">Твій найкращий результат: <b>${score}%</b></p>` : ""}`;
+        $("back").onclick = renderGrammarList;
+        $("start").onclick = () => startExercises(g);
+        window.scrollTo(0, 0);
+    }
+
+    /* ======================= GRAMMAR: exercises ======================= */
+
+    let session = null;
+
+    function startExercises(g) {
+        session = { topic: g, tasks: shuffle(g.tasks), index: 0, correct: 0 };
+        renderTask();
+    }
+
+    function renderTask() {
+        const { topic, tasks, index } = session;
+        if (index >= tasks.length) return renderResult();
+        const task = tasks[index];
+        const type = task[0];
+
+        view.innerHTML = `
+            <button type="button" class="back" id="back">← ${esc(topic.uk)}</button>
+            <div class="card">
+                <div class="progress-line"><span>Вправа ${index + 1} з ${tasks.length}</span><span>✅ ${session.correct}</span></div>
+                <div class="bar"><div style="width:${Math.round(index / tasks.length * 100)}%"></div></div>
+                <div class="ex-type">${TASK_NAMES[type]}</div>
+                <div id="task"></div>
+                <div id="feedback"></div>
+                <div id="actions" class="btn-row"></div>
+            </div>`;
+        $("back").onclick = () => openLesson(topic.id);
+
+        if (type === "c") renderChoice(task);
+        else if (type === "i") renderInput(task);
+        else if (type === "o") renderOrder(task);
+        else if (type === "e") renderError(task);
+        window.scrollTo(0, 0);
+    }
+
+    function questionHtml(text) {
+        return `<div class="ex-question">${esc(text).replace(/_{2,}/g, '<span class="gap">?</span>')}</div>`;
+    }
+
+    // Shows feedback and the "next" button after any answer
+    function finishTask(ok, correctText, note) {
+        if (ok) session.correct++;
+        bumpStreak(ok);
+        $("feedback").innerHTML = ok
+            ? `<div class="feedback good"><b>${pick(PRAISE)}</b>${note ? esc(note) : ""}</div>`
+            : `<div class="feedback bad"><b>${pick(OOPS)}</b>Правильно: <span class="fix">${esc(correctText)}</span>${note ? "<br>" + esc(note) : ""}</div>`;
+        const last = session.index + 1 >= session.tasks.length;
+        $("actions").innerHTML = `<button type="button" class="btn ${ok ? "success" : ""}" id="next">${last ? "Результат 🏁" : "Далі →"}</button>`;
+        $("next").onclick = () => { session.index++; renderTask(); };
+        $("next").focus({ preventScroll: true });
+    }
+
+    // c: multiple choice — first option in the data is correct
+    function renderChoice(task) {
+        const [, question, optionText, note] = task;
+        const options = optionText.split("|");
+        const correct = options[0];
+        const longOptions = options.some(o => o.length > 22);
+        $("task").innerHTML = questionHtml(question) +
+            `<div class="options ${longOptions ? "" : "two"}">${shuffle(options).map(o => `<button type="button" class="opt" data-v="${esc(o)}">${esc(o === "-" ? "— (нічого)" : o)}</button>`).join("")}</div>`;
+        $("task").querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
+            const ok = btn.dataset.v === correct;
+            $("task").querySelectorAll(".opt").forEach(o => {
+                o.disabled = true;
+                if (o.dataset.v === correct) o.classList.add("correct");
+            });
+            if (!ok) btn.classList.add("wrong");
+            finishTask(ok, correct === "-" ? "нічого не потрібно" : fillGap(question, correct), note);
+        });
+    }
+
+    // Put the chosen answer into the gap so the full correct sentence is shown
+    const fillGap = (question, answer) =>
+        /_{2,}/.test(question)
+            ? question.replace(/_{2,}/, answer === "-" ? "" : answer).replace(/\s+/g, " ").replace(/\s([?.!,])/g, "$1").trim()
+            : answer;
+
+    // i: type the answer — alternatives separated by "|"
+    function renderInput(task) {
+        const [, question, answerText, note] = task;
+        const answers = answerText.split("|");
+        $("task").innerHTML = questionHtml(question) +
+            `<input class="answer-input" id="answer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Твоя відповідь…" enterkeyhint="done">`;
+        $("actions").innerHTML = `<button type="button" class="btn" id="check" disabled>Перевірити</button>`;
+        const input = $("answer");
+        input.oninput = () => { $("check").disabled = !input.value.trim(); };
+        const check = () => {
+            if (!input.value.trim() || input.disabled) return;
+            const given = norm(input.value);
+            const ok = answers.some(a => norm(a) === given);
+            input.disabled = true;
+            input.classList.add(ok ? "correct" : "wrong");
+            finishTask(ok, answers[0], note);
+        };
+        input.onkeydown = e => { if (e.key === "Enter") check(); };
+        $("check").onclick = check;
+        setTimeout(() => input.focus({ preventScroll: true }), 50);
+    }
+
+    // o: build the sentence from shuffled word tiles
+    function renderOrder(task) {
+        const [, prompt, answerText, note] = task;
+        const answers = answerText.split("||");
+        const tokens = answers[0].split(" ");
+        let order = shuffle(tokens.map((t, i) => i));
+        // Avoid showing the tiles already in the correct order
+        for (let tries = 0; tries < 5 && order.every((v, i) => v === i) && tokens.length > 1; tries++) order = shuffle(order);
+        const built = [];
+
+        $("task").innerHTML = `
+            <div class="prompt-uk">🇺🇦 ${esc(prompt)}</div>
+            <div class="build-area" id="built"></div>
+            <div class="tiles" id="tiles">${order.map(i => `<button type="button" class="tile" data-i="${i}">${esc(tokens[i])}</button>`).join("")}</div>`;
+        $("actions").innerHTML = `<button type="button" class="btn" id="check" disabled>Перевірити</button>`;
+
+        const redraw = () => {
+            $("built").innerHTML = built.map((i, pos) => `<button type="button" class="tile" data-pos="${pos}">${esc(tokens[i])}</button>`).join("");
+            $("tiles").querySelectorAll(".tile").forEach(t => t.classList.toggle("used", built.includes(+t.dataset.i)));
+            $("check").disabled = built.length !== tokens.length;
+            $("built").querySelectorAll(".tile").forEach(t => t.onclick = () => { built.splice(+t.dataset.pos, 1); redraw(); });
+        };
+        $("tiles").querySelectorAll(".tile").forEach(t => t.onclick = () => {
+            const i = +t.dataset.i;
+            if (!built.includes(i)) { built.push(i); redraw(); }
+        });
+        $("check").onclick = () => {
+            const sentence = built.map(i => tokens[i]).join(" ");
+            const ok = answers.some(a => norm(a) === norm(sentence));
+            $("built").classList.add(ok ? "correct" : "wrong");
+            $("task").querySelectorAll(".tile").forEach(t => t.disabled = true);
+            finishTask(ok, answers[0], note);
+            if (ok) speak(answers[0]);
+        };
+    }
+
+    // e: find the mistake — tap the wrong word
+    function correctedSentence(sentence, index, fix) {
+        if (fix.startsWith("=")) return fix.slice(1);
+        const tokens = sentence.split(" ");
+        const i = Array.isArray(index) ? index[0] : index;
+        if (fix === "-") { tokens.splice(i, 1); return tokens.join(" "); }
+        const punct = (tokens[i].match(/[.,!?;:]+$/) || [""])[0];
+        tokens[i] = /[.,!?;:]$/.test(fix) ? fix : fix + punct;
+        return tokens.join(" ");
+    }
+
+    function renderError(task) {
+        const [, sentence, index, fix, note] = task;
+        const wrong = Array.isArray(index) ? index : [index];
+        const tokens = sentence.split(" ");
+        const right = correctedSentence(sentence, index, fix);
+        $("task").innerHTML = `
+            <div class="prompt-uk" style="font-weight:600">Натисни на слово з помилкою 👇</div>
+            <div class="sentence-words">${tokens.map((t, i) => `<button type="button" class="word-btn" data-i="${i}">${esc(t)}</button>`).join("")}</div>`;
+        $("task").querySelectorAll(".word-btn").forEach(btn => btn.onclick = () => {
+            const ok = wrong.includes(+btn.dataset.i);
+            $("task").querySelectorAll(".word-btn").forEach(b => {
+                b.disabled = true;
+                if (wrong.includes(+b.dataset.i)) b.classList.add("correct");
+            });
+            if (!ok) btn.classList.add("wrong");
+            finishTask(ok, right, ok ? ("Виправлено: " + right + (note ? " — " + note : "")) : note);
+        });
+    }
+
+    function renderResult() {
+        const { topic, tasks, correct } = session;
+        const percent = Math.round(correct / tasks.length * 100);
+        const best = Math.max(percent, grammarScores[topic.id] || 0);
+        grammarScores[topic.id] = best;
+        store.set("grammarScores", grammarScores);
+
+        const emoji = percent === 100 ? "🏆" : percent >= 80 ? "🎉" : percent >= 50 ? "💪" : "📚";
+        const text = percent === 100 ? "Ідеально! Ти справжній профі."
+            : percent >= 80 ? "Тему пройдено! Можна рухатись далі."
+            : percent >= 50 ? "Непогано! Перечитай пояснення й спробуй ще раз — потрібно 80%."
+            : "Повтори пояснення і спробуй ще раз. У тебе вийде!";
+        const next = grammar[grammar.indexOf(topic) + 1];
+
+        view.innerHTML = `
+            <div class="card result">
+                <div class="result-emoji">${emoji}</div>
+                <div class="result-score">${correct} / ${tasks.length}</div>
+                <div class="result-text">${text}</div>
+                <div class="btn-row">
+                    ${next && percent >= 80 ? `<button type="button" class="btn" id="next-topic">Наступна тема: ${esc(next.uk)} →</button>` : ""}
+                    <button type="button" class="btn ${percent >= 80 ? "secondary" : ""}" id="retry">Пройти ще раз 🔄</button>
+                    <button type="button" class="btn secondary" id="rules">Перечитати правило 📖</button>
+                    <button type="button" class="btn secondary" id="list">До всіх тем</button>
+                </div>
+            </div>`;
+        if ($("next-topic")) $("next-topic").onclick = () => openLesson(next.id);
+        $("retry").onclick = () => startExercises(topic);
+        $("rules").onclick = () => openLesson(topic.id);
+        $("list").onclick = renderGrammarList;
+        window.scrollTo(0, 0);
+    }
+
+    /* ======================= WORDS ======================= */
+
+    const TOPICS = [...new Set(words.map(w => w.topic))];
+    let wordLevel = store.get("wordLevel", "all");
+    let wordTopic = store.get("wordTopic", "all");
+    let wordMode = store.get("wordMode", "mix");
+    if (wordTopic !== "all" && !TOPICS.includes(wordTopic)) wordTopic = "all";
+
+    const inScope = w => (wordLevel === "all" || w.lvl === wordLevel) && (wordTopic === "all" || w.topic === wordTopic);
+    const remainingWords = () => words.filter(w => inScope(w) && !learned.has(w.id));
+
+    let currentWord = null;
+    let lastWordId = null;
+
+    function topicLabel() {
+        if (wordTopic === "all") return "усі теми";
+        return wordTopic.split(" · ")[1] || wordTopic;
+    }
+
+    function renderWords() {
+        const scope = words.filter(inScope);
+        const learnedCount = scope.filter(w => learned.has(w.id)).length;
+
+        view.innerHTML = `
+            <div class="card">
+                <div class="progress-line"><span>Вивчено слів</span><span>${learnedCount} / ${scope.length}</span></div>
+                <div class="bar"><div style="width:${scope.length ? Math.round(learnedCount / scope.length * 100) : 0}%"></div></div>
+            </div>
+            <div class="chips">
+                ${["all", ...LEVELS].map(l => `<button type="button" class="chip ${wordLevel === l ? "active" : ""}" data-wlevel="${l}">${l === "all" ? "Усі рівні" : l}</button>`).join("")}
+            </div>
+            <div class="words-tools">
+                <button type="button" class="tool-btn" id="pick-topic">☰ Тема: ${esc(topicLabel())}</button>
+            </div>
+            <div class="mode-switch">
+                ${[["en", "🇬🇧 → 🇺🇦"], ["uk", "🇺🇦 → 🇬🇧"], ["mix", "🔀 Мікс"]].map(([m, label]) => `<button type="button" class="chip ${wordMode === m ? "active" : ""}" data-mode="${m}">${label}</button>`).join("")}
+            </div>
+            <div class="card word-card" id="word-area"></div>`;
+
+        view.querySelectorAll("[data-wlevel]").forEach(b => b.onclick = () => {
+            wordLevel = b.dataset.wlevel;
+            store.set("wordLevel", wordLevel);
+            if (wordTopic !== "all" && !words.some(w => w.topic === wordTopic && (wordLevel === "all" || w.lvl === wordLevel))) {
+                wordTopic = "all";
+                store.set("wordTopic", wordTopic);
+            }
+            renderWords();
+        });
+        view.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+            wordMode = b.dataset.mode;
+            store.set("wordMode", wordMode);
+            renderWords();
+        });
+        $("pick-topic").onclick = openTopicDrawer;
+        nextWord();
+    }
+
+    function openTopicDrawer() {
+        const topics = TOPICS.filter(t => words.some(w => w.topic === t && (wordLevel === "all" || w.lvl === wordLevel)));
+        const row = (value, label, list) => {
+            const done = list.filter(w => learned.has(w.id)).length;
+            return `<button type="button" class="dtopic ${wordTopic === value ? "active" : ""}" data-t="${esc(value)}">
+                        <span>${esc(label)}</span><small>${done}/${list.length}</small></button>`;
+        };
+        const levelWords = words.filter(w => wordLevel === "all" || w.lvl === wordLevel);
+        let html = `<div class="drawer-head"><h2>Теми ${wordLevel === "all" ? "" : wordLevel}</h2><button type="button" class="icon-btn" id="close-drawer" aria-label="Закрити">✕</button></div>`;
+        html += row("all", "Усі теми", levelWords);
+        for (const t of topics) {
+            const list = levelWords.filter(w => w.topic === t);
+            const lvl = list[0].lvl;
+            html += row(t, `${wordLevel === "all" ? lvl + " · " : ""}${t}`, list);
+        }
+        openDrawer(html);
+        $("close-drawer").onclick = closeDrawer;
+        $("drawer").querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+            wordTopic = b.dataset.t;
+            store.set("wordTopic", wordTopic);
+            closeDrawer();
+            renderWords();
+        });
+    }
+
+    function formsHtml(w) {
+        if (!w.forms) return "";
+        return `<b>${esc(w.en)}</b> → ${w.forms.split(",").map(f => `<b>${esc(f.trim())}</b>`).join(" → ")}`;
+    }
+
+    // Distractors: same topic first, then same level, then anything; never a word with the same English or Ukrainian text
+    function pickDistractors(word, field, count) {
+        const used = new Set([norm(word[field])]);
+        const picks = [];
+        const add = pool => {
+            for (const w of shuffle(pool)) {
+                if (picks.length >= count) return;
+                const value = w[field];
+                if (w.en.toLowerCase() === word.en.toLowerCase() || used.has(norm(value))) continue;
+                used.add(norm(value));
+                picks.push(value);
+            }
+        };
+        add(words.filter(w => w.topic === word.topic));
+        add(words.filter(w => w.lvl === word.lvl));
+        add(words);
+        return picks;
+    }
+
+    function nextWord() {
+        const area = $("word-area");
+        if (!area) return;
+        const pool = remainingWords();
+        if (!pool.length) {
+            area.innerHTML = `
+                <div class="empty">
+                    <div style="font-size:3rem">🏆</div>
+                    <h2>Усі слова вивчено!</h2>
+                    <p style="color:var(--muted)">Обери іншу тему чи рівень — або повтори ці слова ще раз.</p>
+                    <button type="button" class="btn secondary" id="repeat">Повторити цю тему 🔄</button>
+                </div>`;
+            $("repeat").onclick = () => {
+                words.filter(inScope).forEach(w => learned.delete(w.id));
+                store.set("learnedWords", [...learned]);
+                renderWords();
+            };
+            return;
+        }
+        let candidates = pool.length > 1 ? pool.filter(w => w.id !== lastWordId) : pool;
+        currentWord = candidates[Math.floor(Math.random() * candidates.length)];
+        lastWordId = currentWord.id;
+
+        const direction = wordMode === "mix" ? (Math.random() < 0.5 ? "en" : "uk") : wordMode;
+        const w = currentWord;
+        const shownField = direction === "en" ? "en" : "uk";
+        const answerField = direction === "en" ? "uk" : "en";
+        const correct = w[answerField];
+        const options = shuffle([correct, ...pickDistractors(w, answerField, 3)]);
+
+        area.innerHTML = `
+            <span class="word-topic">${w.lvl} · ${esc(w.topic.split(" · ")[1] || w.topic)}</span>
+            <div class="word-main">${esc(w[shownField])}</div>
+            <div class="word-forms" id="forms">${direction === "en" ? formsHtml(w) : ""}</div>
+            ${direction === "en" ? `<button type="button" class="speak-big" data-say="${esc(w.en)}">🔊 Послухати</button>` : `<div style="height:8px"></div>`}
+            <div class="options" id="word-options">
+                ${options.map(o => `<button type="button" class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}
+            </div>
+            <div id="word-feedback"></div>`;
+
+        if (direction === "en" && store.get("autoSpeak", false)) speak(w.en);
+
+        area.querySelectorAll("#word-options .opt").forEach(btn => btn.onclick = () => {
+            const ok = btn.dataset.v === correct;
+            area.querySelectorAll("#word-options .opt").forEach(o => {
+                o.disabled = true;
+                if (o.dataset.v === correct) o.classList.add("correct");
+            });
+            if (!ok) btn.classList.add("wrong");
+            bumpStreak(ok);
+            $("forms").innerHTML = formsHtml(w) || `<b>${esc(w.en)}</b> — ${esc(w.uk)}`;
+            speak(w.en);
+
+            if (ok) {
+                learned.add(w.id);
+                store.set("learnedWords", [...learned]);
+                $("word-feedback").innerHTML = `<div class="feedback good" style="text-align:left"><b>${pick(PRAISE)}</b></div>`;
+                setTimeout(() => { if (currentWord === w) renderWords(); }, 1100);
+            } else {
+                $("word-feedback").innerHTML = `
+                    <div class="feedback bad" style="text-align:left"><b>${pick(OOPS)}</b><span class="fix">${esc(w.en)}</span> — ${esc(w.uk)}</div>
+                    <button type="button" class="btn" id="next-word">Далі →</button>`;
+                $("next-word").onclick = renderWords;
+            }
+        });
+    }
+
+    /* ======================= reset & start ======================= */
+
+    $("reset-btn").onclick = () => {
+        if (!confirm("Точно скинути весь прогрес? Усі вивчені слова й результати тем зникнуть.")) return;
+        grammarScores = {};
+        learned = new Set();
+        store.set("grammarScores", grammarScores);
+        store.set("learnedWords", []);
+        setTab(tab);
+    };
+
+    setTab(tab);
+})();
+
+// Offline support: register the service worker (needs HTTPS, e.g. GitHub Pages)
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(error => console.warn("SW registration failed", error));
+    });
+}
+</script>
+</body>
+</html>
