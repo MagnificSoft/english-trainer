@@ -408,6 +408,38 @@
         .dtopic.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
         .dtopic small { color: var(--muted); font-weight: 700; white-space: nowrap; }
 
+        /* ---------- writing ---------- */
+        .writing-area {
+            width: 100%;
+            min-height: 180px;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+        }
+        .writing-area:focus { border-color: var(--primary); }
+        .writing-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; font-weight: 600; margin: 6px 2px 14px; }
+        .checklist { list-style: none; padding: 0; margin: 0 0 14px; }
+        .checklist li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed var(--border); line-height: 1.4; }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist .mark { flex: 0 0 22px; text-align: center; }
+        .checklist .count { margin-left: auto; color: var(--muted); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+        .sample {
+            background: #F0FDF4;
+            border: 2px solid #BBF7D0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            line-height: 1.6;
+            margin: 14px 0;
+        }
+        .sample-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; margin-bottom: 6px; color: #166534; }
+        .note-small { color: var(--muted); font-size: 0.82rem; line-height: 1.45; margin-top: 10px; }
+        .badge-write { font-size: 0.8rem; margin-left: 4px; }
+
         /* ---------- records ---------- */
         .records-best { text-align: center; padding: 6px 0 14px; }
         .records-best .big { font-size: 2.6rem; font-weight: 900; }
@@ -483,6 +515,7 @@
 <script src="grammar-a2.js"></script>
 <script src="grammar-b1.js"></script>
 <script src="grammar-extra.js"></script>
+<script src="grammar-writing.js"></script>
 <script src="words-a1.js"></script>
 <script src="words-a2.js"></script>
 <script src="words-b1.js"></script>
@@ -660,6 +693,8 @@
     const PASS_PERCENT = 100;
 
     let grammarScores = store.get("grammarScores", {});
+    let writingDone = store.get("writingDone", {});
+    const WRITING = window.GRAMMAR_WRITING || {};
     let learned = new Set(store.get("learnedWords", []));
 
     /* ======================= tabs ======================= */
@@ -725,7 +760,7 @@
                             <span class="topic-title">${esc(g.uk)}</span>
                             <span class="topic-sub" style="display:block">${esc(g.t)}</span>
                         </span>
-                        <span class="topic-score">${score === undefined ? "нова" : score + "%"}</span>
+                        <span class="topic-score">${score === undefined ? "нова" : score + "%"}${writingDone[g.id] ? '<span class="badge-write" title="Творче завдання виконано">✍️</span>' : ""}</span>
                     </button>`;
             }
         }
@@ -775,10 +810,12 @@
             </div>
             <div class="btn-row">
                 <button type="button" class="btn" id="start">Почати вправи (${g.tasks.length}) ✏️</button>
+                ${WRITING[g.id] ? `<button type="button" class="btn secondary" id="write">Творче завдання ✍️${writingDone[g.id] ? " (виконано)" : ""}</button>` : ""}
             </div>
             ${score !== undefined ? `<p style="text-align:center;color:var(--muted)">Твій найкращий результат: <b>${score}%</b></p>` : ""}`;
         $("back").onclick = renderGrammarList;
         $("start").onclick = () => startExercises(g);
+        if ($("write")) $("write").onclick = () => openWriting(g);
         window.scrollTo(0, 0);
     }
 
@@ -969,6 +1006,7 @@
                 <div class="btn-row">
                     ${next && passed ? `<button type="button" class="btn" id="next-topic">Наступна тема: ${esc(next.uk)} →</button>` : ""}
                     <button type="button" class="btn ${passed ? "secondary" : ""}" id="retry">Пройти ще раз 🔄</button>
+                    ${WRITING[topic.id] ? `<button type="button" class="btn secondary" id="write">Творче завдання ✍️</button>` : ""}
                     <button type="button" class="btn secondary" id="rules">Перечитати правило 📖</button>
                     <button type="button" class="btn secondary" id="list">До всіх тем</button>
                 </div>
@@ -976,7 +1014,98 @@
         if ($("next-topic")) $("next-topic").onclick = () => openLesson(next.id);
         $("retry").onclick = () => startExercises(topic);
         $("rules").onclick = () => openLesson(topic.id);
+        if ($("write")) $("write").onclick = () => openWriting(topic);
         $("list").onclick = renderGrammarList;
+        window.scrollTo(0, 0);
+    }
+
+    /* ======================= GRAMMAR: writing ======================= */
+
+    // Checks only look for the target structures; they cannot catch every mistake.
+    const prepText = text => String(text || "").toLowerCase().replace(/[’‘`]/g, "'");
+    const countSentences = text => String(text || "").split(/[.!?]+/)
+        .map(s => s.trim())
+        .filter(s => s.split(/\s+/).filter(Boolean).length >= 2).length;
+    const countWords = text => (String(text || "").match(/[A-Za-z']+/g) || []).length;
+    const countMatches = (re, text) => (text.match(new RegExp(re.source, "g")) || []).length;
+
+    function evaluateWriting(task, text) {
+        const prepared = prepText(text);
+        const sentences = countSentences(text);
+        const results = [{ label: `Мінімум речень англійською: ${task.min}`, ok: sentences >= task.min, info: `${sentences}/${task.min}` }];
+        for (const [label, re, min, max] of task.checks) {
+            const n = countMatches(re, prepared);
+            const isLimit = max !== undefined;
+            const ok = n >= min && (!isLimit || n <= max);
+            results.push({ label, ok, info: isLimit ? (ok ? "" : `знайдено: ${n}`) : `${Math.min(n, min)}/${min}` });
+        }
+        return results;
+    }
+
+    function openWriting(g) {
+        const task = WRITING[g.id];
+        if (!task) return openLesson(g.id);
+        const drafts = store.get("drafts", {});
+
+        view.innerHTML = `
+            <button type="button" class="back" id="back">← ${esc(g.uk)}</button>
+            <div class="card">
+                <span class="lvl lvl-${g.lvl}">${g.lvl}</span>
+                <div class="ex-type" style="margin-top:10px">✍️ Творче завдання</div>
+                <div class="prompt-uk">${esc(task.p)}</div>
+                <div class="ex-type">Що потрібно використати</div>
+                <ul class="checklist" id="checklist">
+                    <li><span class="mark">○</span><span>Мінімум речень англійською: ${task.min}</span></li>
+                    ${task.checks.map(([label, , min, max]) => `<li><span class="mark">○</span><span>${esc(label)}${max === undefined && min > 1 ? ` — мінімум ${min}` : ""}</span></li>`).join("")}
+                </ul>
+                <textarea class="writing-area" id="text" placeholder="Пиши англійською тут…" autocapitalize="sentences" spellcheck="true">${esc(drafts[g.id] || "")}</textarea>
+                <div class="writing-meta"><span id="sent-count"></span><span id="word-count"></span></div>
+                <div id="feedback"></div>
+                <div class="btn-row">
+                    <button type="button" class="btn" id="check-writing">Перевірити ✅</button>
+                    <button type="button" class="btn secondary" id="show-sample">Показати приклад 👀</button>
+                </div>
+                <div id="sample-box"></div>
+                <p class="note-small">💡 Програма перевіряє, чи ти використав потрібні конструкції, але не помічає всіх помилок. Після перевірки обов'язково порівняй свій текст із прикладом.</p>
+            </div>`;
+
+        const area = $("text");
+        const updateCounts = () => {
+            $("sent-count").textContent = `Речень: ${countSentences(area.value)}`;
+            $("word-count").textContent = `Слів: ${countWords(area.value)}`;
+            const all = store.get("drafts", {});
+            all[g.id] = area.value;
+            store.set("drafts", all);
+        };
+        area.oninput = updateCounts;
+        updateCounts();
+
+        const showSample = () => {
+            $("sample-box").innerHTML = `
+                <div class="sample">
+                    <div class="sample-head"><span>Приклад відповіді</span><button type="button" class="say" data-say="${esc(task.sample)}" aria-label="Прослухати">🔊</button></div>
+                    ${esc(task.sample)}
+                </div>`;
+        };
+
+        $("check-writing").onclick = () => {
+            if (!area.value.trim()) { area.focus(); return; }
+            const results = evaluateWriting(task, area.value);
+            const passed = results.every(r => r.ok);
+            $("checklist").innerHTML = results.map(r => `
+                <li><span class="mark">${r.ok ? "✅" : "❌"}</span><span>${esc(r.label)}</span><span class="count">${esc(r.info)}</span></li>`).join("");
+            if (passed) {
+                writingDone[g.id] = true;
+                store.set("writingDone", writingDone);
+                $("feedback").innerHTML = `<div class="feedback good"><b>Чудово! ✍️🎉</b>Усі вимоги виконано. Тепер порівняй свій текст із прикладом нижче — чи немає дрібних помилок?</div>`;
+                showSample();
+            } else {
+                const missing = results.filter(r => !r.ok).length;
+                $("feedback").innerHTML = `<div class="feedback bad"><b>Ще трохи! 💪</b>Не виконано вимог: ${missing}. Подивись на ❌ у списку вище, допиши текст і перевір ще раз.</div>`;
+            }
+        };
+        $("show-sample").onclick = showSample;
+        $("back").onclick = () => openLesson(g.id);
         window.scrollTo(0, 0);
     }
 
@@ -1162,6 +1291,9 @@
         store.set("streakTop", records);
         renderStreak();
         grammarScores = {};
+        writingDone = {};
+        store.set("writingDone", writingDone);
+        store.set("drafts", {});
         learned = new Set();
         store.set("grammarScores", grammarScores);
         store.set("learnedWords", []);

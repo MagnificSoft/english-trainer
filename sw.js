@@ -3,7 +3,7 @@
 // as soon as the phone is online), falling back to the cache when offline.
 // Bump CACHE_VERSION if you ever want to force-clear old caches.
 
-const CACHE_VERSION = "english-v2";
+const CACHE_VERSION = "english-v3";
 const APP_FILES = [
     "./",
     "./index.html",
@@ -11,6 +11,7 @@ const APP_FILES = [
     "./grammar-a2.js",
     "./grammar-b1.js",
     "./grammar-extra.js",
+    "./grammar-writing.js",
     "./words-a1.js",
     "./words-a2.js",
     "./words-b1.js",
