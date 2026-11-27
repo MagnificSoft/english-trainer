@@ -303,3 +303,21 @@ W("B1", "Free time & culture · Дозвілля і культура",
 "fan fiction|фанфік;cosplay|косплей;escape room|квест-кімната;theme park|парк розваг;roller coaster|американські гірки;" +
 "aquarium|акваріум;bowling|боулінг;karaoke|караоке;sleepover|ночівля в друзів;picnic|пікнік;campfire|вогнище;" +
 "hobby group|гурток за інтересами;craft|ремесло;DIY|зроби сам");
+
+// Teen slang and mildly rude expressions; no swear words, nothing sexual (audience is 13–15).
+W("B1", "Slang & spicy words · Сленг і гострі слівця",
+"awesome|офігенний, крутий;epic|епічний;lit|вогонь (дуже круто);dope|кльовий;sick|крутезний (сленг);legit|справжній, чесно;" +
+"no way!|та ну! не може бути!;for real?|серйозно?;my bad|моя помилка, сорі;no worries|без проблем;whatever|байдуже, як скажеш;" +
+"dude|чувак;bro|бро, братан;mate|друже (брит.);buddy|друзяка;chill out|заспокойся, розслабся;freak out|психувати, панікувати;" +
+"mess up|накосячити;screw up|облажатися;it sucks|це відстій;lame|відстійний;cringe|крінж;cringy|кринжовий;gross|гидота, фу;" +
+"yuck|фу, бе;weird|дивний;creepy|моторошний;nerd|ботан;geek|гік, задрот;loser|невдаха, лузер;show-off|хвалько;bossy|командирка, командир;" +
+"crush|симпатія (закоханість);have a crush on|бути закоханим у;ghost|раптово зникнути, ігнорувати;flex|хизуватися;vibe|атмосфера, вайб;" +
+"salty|ображений, кислий;sus|підозрілий;bruh|ну ти даєш;OMG|о боже;LOL|ржу;BRB|зараз повернусь;IDK|не знаю;TBH|чесно кажучи;" +
+"BTW|до речі;GOAT|найкращий усіх часів;noob|нуб, новачок;spill the tea|розповідай плітки;no cap|без брехні, чесно;slay|розірвати (зробити круто);" +
+"low-key|трохи, потай;FOMO|страх щось пропустити;binge-watch|дивитися серіал запоєм;hangry|злий від голоду;couch potato|лежень на дивані;" +
+"party animal|тусовщик;buzzkill|той, хто псує настрій;shut up!|замовкни! / та ну!;get lost!|відчепися!;knock it off!|припини!;" +
+"give me a break!|дай спокій!;you're kidding!|жартуєш!;big deal|велике діло;zone out|відключитися, замислитися;stressed out|на нервах;" +
+"broke|на мілі (без грошей);wanna|хочу (want to);gonna|збираюся (going to);gotta|мушу (got to);kinda|якось, трохи;" +
+"dumb|тупий;idiot|ідіот;jerk|придурок, нахаба;moody|примхливий;snob|сноб;drama queen|королева драми;" +
+"lazybones|ледацюга;know-it-all|всезнайко;chatterbox|балакун;copycat|повторюшка;scaredy-cat|боягуз;teacher's pet|улюбленець учителя;" +
+"awesome sauce|суперово;hype|ажіотаж, хайп;troll|троль;rage quit|кинути гру зі злості;clapback|гостра відповідь;roast|підколювати, жорстко жартувати");
