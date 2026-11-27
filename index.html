@@ -65,6 +65,7 @@
         .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
         .brand span { color: var(--primary); }
         .streak {
+            border: none;
             background: #FEF3C7;
             color: #B45309;
             border-radius: 999px;
@@ -407,6 +408,44 @@
         .dtopic.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
         .dtopic small { color: var(--muted); font-weight: 700; white-space: nowrap; }
 
+        /* ---------- records ---------- */
+        .records-best { text-align: center; padding: 6px 0 14px; }
+        .records-best .big { font-size: 2.6rem; font-weight: 900; }
+        .records-best .label { color: var(--muted); font-weight: 600; }
+        .record-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+        }
+        .record-row.current { background: #FEF3C7; }
+        .record-medal { font-size: 1.3rem; width: 28px; text-align: center; font-weight: 800; color: var(--muted); }
+        .record-info { flex: 1; min-width: 0; font-size: 0.85rem; color: var(--muted); }
+        .record-info b { display: block; color: var(--text); font-size: 1rem; }
+        .record-value { font-weight: 900; font-size: 1.2rem; }
+        .records-note { color: var(--muted); font-size: 0.85rem; line-height: 1.45; margin-top: 12px; }
+        .toast {
+            position: fixed;
+            left: 50%;
+            top: calc(14px + env(safe-area-inset-top));
+            z-index: 40;
+            transform: translate(-50%, -150%);
+            background: #111827;
+            color: #fff;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-weight: 800;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            white-space: nowrap;
+        }
+        .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
         .footer-links { text-align: center; margin-top: 18px; }
         .link-btn { border: none; background: none; color: #94A3B8; text-decoration: underline; font-size: 0.85rem; padding: 6px; }
 
@@ -420,7 +459,7 @@
 <div class="app">
     <div class="topbar">
         <div class="brand">🇬🇧 English <span>A1–B1</span></div>
-        <div class="streak" id="streak" title="Правильних відповідей поспіль">🔥 0</div>
+        <button type="button" class="streak" id="streak" title="Рекорди">🔥 0 · 🏆 0</button>
     </div>
 
     <div class="tabs" role="tablist">
@@ -437,11 +476,13 @@
 
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div class="backdrop" id="backdrop"></div>
+<div class="toast" id="toast"></div>
 
 <!-- Content -->
 <script src="grammar-a1.js"></script>
 <script src="grammar-a2.js"></script>
 <script src="grammar-b1.js"></script>
+<script src="grammar-extra.js"></script>
 <script src="words-a1.js"></script>
 <script src="words-a2.js"></script>
 <script src="words-b1.js"></script>
@@ -524,11 +565,74 @@
 
     /* ======================= streak ======================= */
 
+    // Every unbroken run of correct answers is one entry; the top 5 runs are kept with date and section.
+    const TOP_SIZE = 5;
     let streak = 0;
-    function bumpStreak(ok) {
-        streak = ok ? streak + 1 : 0;
-        $("streak").textContent = "🔥 " + streak;
+    let streakRun = null;          // id of the current run
+    let recordAnnounced = false;   // "new record" toast shown for this run
+    let records = store.get("streakTop", []);
+
+    const bestRecord = () => (records[0] ? records[0].value : 0);
+
+    function renderStreak() {
+        $("streak").textContent = `🔥 ${streak} · 🏆 ${bestRecord()}`;
     }
+
+    function toast(text) {
+        const el = $("toast");
+        el.textContent = text;
+        el.classList.add("show");
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function saveRun(source) {
+        // Best of all other runs, so the toast fires only when this run beats an earlier record
+        const previousBest = Math.max(0, ...records.filter(r => r.id !== streakRun).map(r => r.value));
+        const entry = { id: streakRun, value: streak, date: new Date().toISOString(), src: source };
+        records = records.filter(r => r.id !== streakRun);
+        records.push(entry);
+        records.sort((a, b) => b.value - a.value || a.date.localeCompare(b.date));
+        records = records.slice(0, TOP_SIZE);
+        store.set("streakTop", records);
+        if (previousBest > 0 && streak > previousBest && !recordAnnounced) {
+            recordAnnounced = true;
+            toast("🏆 Новий рекорд!");
+        }
+    }
+
+    function bumpStreak(ok, source) {
+        if (ok) {
+            if (streak === 0) { streakRun = Date.now(); recordAnnounced = false; }
+            streak++;
+            saveRun(source);
+        } else {
+            streak = 0;
+        }
+        renderStreak();
+    }
+
+    function openRecords() {
+        const medals = ["🥇", "🥈", "🥉", "4", "5"];
+        const fmt = iso => new Date(iso).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" });
+        const rows = records.length
+            ? records.map((r, i) => `
+                <div class="record-row ${r.id === streakRun && streak > 0 ? "current" : ""}">
+                    <span class="record-medal">${medals[i]}</span>
+                    <span class="record-info"><b>${r.src === "words" ? "🔤 Слова" : "📘 Граматика"}</b>${fmt(r.date)}${r.id === streakRun && streak > 0 ? " · зараз" : ""}</span>
+                    <span class="record-value">🔥 ${r.value}</span>
+                </div>`).join("")
+            : `<p style="color:var(--muted);text-align:center">Поки що рекордів немає. Відповідай правильно поспіль — і тут з'являться твої найкращі серії!</p>`;
+        openDrawer(`
+            <div class="drawer-head"><h2>🏆 Рекорди</h2><button type="button" class="icon-btn" id="close-drawer" aria-label="Закрити">✕</button></div>
+            <div class="records-best"><div class="big">🔥 ${bestRecord()}</div><div class="label">Найдовша серія правильних відповідей</div></div>
+            <h3 style="margin:6px 0 10px">Топ-5 серій</h3>
+            ${rows}
+            <p class="records-note">Серія — це скільки відповідей поспіль ти дав без жодної помилки (у граматиці та словах разом). Одна помилка — і серія починається з нуля, але найкращі результати зберігаються тут.</p>`);
+        $("close-drawer").onclick = closeDrawer;
+    }
+    $("streak").onclick = openRecords;
+    renderStreak();
 
     /* ======================= data ======================= */
 
@@ -719,7 +823,7 @@
     // Shows feedback and the "next" button after any answer
     function finishTask(ok, correctText, note) {
         if (ok) session.correct++;
-        bumpStreak(ok);
+        bumpStreak(ok, "grammar");
         $("feedback").innerHTML = ok
             ? `<div class="feedback good"><b>${pick(PRAISE)}</b>${note ? esc(note) : ""}</div>`
             : `<div class="feedback bad"><b>${pick(OOPS)}</b>Правильно: <span class="fix">${esc(correctText)}</span>${note ? "<br>" + esc(note) : ""}</div>`;
@@ -1031,7 +1135,7 @@
                 if (o.dataset.v === correct) o.classList.add("correct");
             });
             if (!ok) btn.classList.add("wrong");
-            bumpStreak(ok);
+            bumpStreak(ok, "words");
             $("forms").innerHTML = formsHtml(w) || `<b>${esc(w.en)}</b> — ${esc(w.uk)}`;
             speak(w.en);
 
@@ -1052,7 +1156,11 @@
     /* ======================= reset & start ======================= */
 
     $("reset-btn").onclick = () => {
-        if (!confirm("Точно скинути весь прогрес? Усі вивчені слова й результати тем зникнуть.")) return;
+        if (!confirm("Точно скинути весь прогрес? Усі вивчені слова, результати тем і рекорди зникнуть.")) return;
+        records = [];
+        streak = 0;
+        store.set("streakTop", records);
+        renderStreak();
         grammarScores = {};
         learned = new Set();
         store.set("grammarScores", grammarScores);
