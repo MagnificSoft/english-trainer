@@ -552,6 +552,9 @@
         }
     })();
 
+    // A topic counts as passed only with every exercise correct
+    const PASS_PERCENT = 100;
+
     let grammarScores = store.get("grammarScores", {});
     let learned = new Set(store.get("learnedWords", []));
 
@@ -589,7 +592,7 @@
     let grammarLevel = store.get("grammarLevel", "all");
 
     function renderGrammarList() {
-        const done = grammar.filter(g => (grammarScores[g.id] || 0) >= 80).length;
+        const done = grammar.filter(g => (grammarScores[g.id] || 0) >= PASS_PERCENT).length;
         const list = grammarLevel === "all" ? grammar : grammar.filter(g => g.lvl === grammarLevel);
 
         let html = `
@@ -605,12 +608,12 @@
         for (const level of LEVELS) {
             const topics = list.filter(g => g.lvl === level);
             if (!topics.length) continue;
-            const levelDone = topics.filter(g => (grammarScores[g.id] || 0) >= 80).length;
+            const levelDone = topics.filter(g => (grammarScores[g.id] || 0) >= PASS_PERCENT).length;
             html += `<div class="level-head"><span class="lvl lvl-${level}">${level}</span> ${LEVEL_NAMES[level]} <small>· ${levelDone}/${topics.length}</small></div>`;
             for (const g of topics) {
                 number = grammar.indexOf(g) + 1;
                 const score = grammarScores[g.id];
-                const isDone = (score || 0) >= 80;
+                const isDone = (score || 0) >= PASS_PERCENT;
                 html += `
                     <button type="button" class="topic ${isDone ? "done" : ""}" data-topic="${esc(g.id)}">
                         <span class="topic-num">${isDone ? "✓" : number}</span>
@@ -846,10 +849,11 @@
         grammarScores[topic.id] = best;
         store.set("grammarScores", grammarScores);
 
-        const emoji = percent === 100 ? "🏆" : percent >= 80 ? "🎉" : percent >= 50 ? "💪" : "📚";
-        const text = percent === 100 ? "Ідеально! Ти справжній профі."
-            : percent >= 80 ? "Тему пройдено! Можна рухатись далі."
-            : percent >= 50 ? "Непогано! Перечитай пояснення й спробуй ще раз — потрібно 80%."
+        const passed = percent >= PASS_PERCENT;
+        const emoji = passed ? "🏆" : percent >= 80 ? "🔥" : percent >= 50 ? "💪" : "📚";
+        const text = passed ? "Ідеально! Тему пройдено — можна рухатись далі."
+            : percent >= 80 ? "Майже! Щоб пройти тему, потрібно 100% — без жодної помилки. Спробуй ще раз!"
+            : percent >= 50 ? "Непогано! Перечитай пояснення й спробуй ще раз — потрібно 100%."
             : "Повтори пояснення і спробуй ще раз. У тебе вийде!";
         const next = grammar[grammar.indexOf(topic) + 1];
 
@@ -859,8 +863,8 @@
                 <div class="result-score">${correct} / ${tasks.length}</div>
                 <div class="result-text">${text}</div>
                 <div class="btn-row">
-                    ${next && percent >= 80 ? `<button type="button" class="btn" id="next-topic">Наступна тема: ${esc(next.uk)} →</button>` : ""}
-                    <button type="button" class="btn ${percent >= 80 ? "secondary" : ""}" id="retry">Пройти ще раз 🔄</button>
+                    ${next && passed ? `<button type="button" class="btn" id="next-topic">Наступна тема: ${esc(next.uk)} →</button>` : ""}
+                    <button type="button" class="btn ${passed ? "secondary" : ""}" id="retry">Пройти ще раз 🔄</button>
                     <button type="button" class="btn secondary" id="rules">Перечитати правило 📖</button>
                     <button type="button" class="btn secondary" id="list">До всіх тем</button>
                 </div>
